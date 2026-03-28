@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>Nábory LSPD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">LSPD</div>
+  <nav>
+    <a href="index.html">Domov</a>
+    <a href="nabory.html">Nábory</a>
+    <a href="zakonnik.html">Zákonník</a>
+    <button class="login" onclick="window.location.href='login.html'">LOGIN</button>
+  </nav>
+</header>
+
+<!-- STATUS BAR -->
+<div style="text-align:center; padding:10px; border-bottom:1px solid #0a2a40;">
+  STATUS NÁBOROV:
+  <span style="color:rgb(82, 0, 246); border:1px solid rgb(90, 0, 234); padding:3px 8px; margin-left:10px;">
+    OTVORENÉ
+  </span>
+</div>
+
+<section class="hero">
+  <h1>NÁBOROVÉ STREDISKO</h1>
+  <p>Staň sa súčasťou legendy</p>
+</section>
+
+<!-- INFO BOX -->
+<div class="box center" id="infoBox">
+  <h2>INFORMÁCIE O NÁBORE</h2>
+  <p>Aktuálne hľadáme motivovaných kandidátov do LSPD.</p>
+
+  <ul style="text-align:left; max-width:400px; margin:auto;">
+    <li>Minimálne 21 rokov</li>
+    <li>Čistý register trestov</li>
+    <li>Znalosť zákonov mesta</li>
+  </ul>
+
+  <button class="btn" onclick="showForm()">VYPLNIŤ PRIHLÁŠKU</button>
+</div>
+
+<!-- FORM -->
+<div class="box" id="formBox" style="display:none;">
+
+  <h2>LSPD NÁBOROVÝ SYSTÉM</h2>
+
+  <h3>I. Časť: In Character (IC)</h3>
+  <input type="text" id="ic_name" placeholder="Meno a priezvisko">
+  <input type="date" id="ic_birth" placeholder="Dátum narodenia">
+  <input type="email" id="ic_email" placeholder="Email">
+  <input type="text" id="ic_phone" placeholder="Telefónne číslo">
+  <input type="text" id="ic_education" placeholder="Vzdelanie">
+  <input type="text" id="ic_licenses" placeholder="Vlastníte licencie? (Zbroj, vodičský...)">
+  <textarea id="ic_about" placeholder="Niečo o sebe"></textarea>
+  <textarea id="ic_reason" placeholder="Prečo sa chceš pripojiť k LSPD?"></textarea>
+  <input type="text" id="ic_resilience" placeholder="Ako je na tom vaša psychická odolnosť?">
+  <input type="text" id="ic_health" placeholder="Máte nejaké zdravotné problémy?">
+  <textarea id="ic_goals" placeholder="Čo by ste chceli u nás dokázať?"></textarea>
+  
+  <label for="ic_division">Do ktorej divízie by ste sa chceli dostať?</label>
+  <select id="ic_division">
+    <option>MBU (Motorcycle Unit)</option>
+    <option>S.W.A.T</option>
+    <option>HSU (High Speed Unit)</option>
+    <option>GND (Gang and Narcotics)</option>
+    <option>Detective Bureau</option>
+    <option>FTO (Field Training Officer)</option>
+  </select>
+
+  <h3>II. Časť: Out of Character (OOC)</h3>
+  <input type="text" id="ooc_discord" placeholder="Discord Nick (meno#0000)">
+  <input type="number" id="ooc_age" placeholder="Vek (skutočný)">
+  <input type="text" id="ooc_illegal" placeholder="Ste na druhom charu v nelegálke? (Áno/Nie)">
+  <input type="number" id="ooc_hours" placeholder="Koľko máte odohraných hodín v RP?">
+
+  <button class="btn" onclick="submitForm()">ODOSLAŤ PRIHLÁŠKU</button>
+
+</div>
+
+<script>
+function showForm() {
+  document.getElementById("formBox").style.display = "block";
+  document.getElementById("infoBox").style.display = "none";
+}
+
+// Jednoduché uloženie do localStorage (pre admin panel)
+function submitForm() {
+  const application = {
+    ic_name: document.getElementById("ic_name").value,
+    ic_birth: document.getElementById("ic_birth").value,
+    ic_email: document.getElementById("ic_email").value,
+    ic_phone: document.getElementById("ic_phone").value,
+    ic_education: document.getElementById("ic_education").value,
+    ic_licenses: document.getElementById("ic_licenses").value,
+    ic_about: document.getElementById("ic_about").value,
+    ic_reason: document.getElementById("ic_reason").value,
+    ic_resilience: document.getElementById("ic_resilience").value,
+    ic_health: document.getElementById("ic_health").value,
+    ic_goals: document.getElementById("ic_goals").value,
+    ic_division: document.getElementById("ic_division").value,
+    ooc_discord: document.getElementById("ooc_discord").value,
+    ooc_age: document.getElementById("ooc_age").value,
+    ooc_illegal: document.getElementById("ooc_illegal").value,
+    ooc_hours: document.getElementById("ooc_hours").value,
+    timestamp: new Date().toISOString()
+  };
+
+  let applications = JSON.parse(localStorage.getItem("applications") || "[]");
+  applications.push(application);
+  localStorage.setItem("applications", JSON.stringify(applications));
+
+  alert("Prihláška bola odoslaná!");
+  document.getElementById("formBox").reset; // vymaže inputy
+}
+</script>
+
+</body>
+</html>

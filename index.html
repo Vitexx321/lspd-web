@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>LSPD</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a2a40;
+      color: #d0e7ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #071426;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav a {
+      color: #cce6ff;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    header nav a:hover {
+      color: #3ab0ff;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: #0a2a40;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+      color: #3ab0ff;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 12px 24px;
+      background: #3ab0ff;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover {
+      background: #3399e6;
+    }
+    .box {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #071426cc;
+      border-radius: 8px;
+      border: 1px solid #0a2a40;
+    }
+    .box h2 {
+      color: #3ab0ff;
+      margin-bottom: 12px;
+    }
+    .box p {
+      line-height: 1.6rem;
+    }
+    .divisions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .division {
+      flex: 1 1 150px;
+      background: #0a2a40;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid #3ab0ff;
+      font-weight: bold;
+      cursor: default;
+    }
+    .division i {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    ul { padding-left: 20px; }
+    .staff ul { list-style: none; padding: 0; }
+    .staff li { margin: 8px 0; }
+    .rank { color: #ffdd33; margin-right: 6px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="index.html">Domov</a>
+    <a href="cadet-login.html">Akadémia</a> <!-- presmerovanie na cadet-login.html -->
+    <a href="nabory.html">Nábory</a>
+    <a href="zakonnik.html">Zákonník</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>LOS SANTOS POLICE DEPARTMENT</h1>
+  <p>Ochrana • Oddanosť • Integrita</p>
+  <a href="cadet-login.html" class="btn">VSTÚPIŤ DO AKADÉMIE</a> <!-- tlačidlo tiež presmeruje -->
+</section>
+
+<!-- ODKAZ -->
+<section class="box">
+  <h2>Odkaz od Chief of Police</h2>
+  <p>
+    Služba v LSPD nie je len práca. Je to záväzok chrániť občanov mesta a slúžiť s čestnosťou a odvahou.
+  </p>
+</section>
+
+<!-- DIVÍZIE -->
+<section class="box">
+  <h2>Špecializované divízie</h2>
+  <div class="divisions">
+    <div class="division"><i class="fas fa-shield-alt"></i> SWAT</div>
+    <div class="division"><i class="fas fa-user-tie"></i> FTO</div>
+    <div class="division"><i class="fas fa-id-badge"></i> UID</div>
+    <div class="division"><i class="fas fa-bolt"></i> GND</div>
+    <div class="division"><i class="fas fa-car"></i> ASU</div>
+  </div>
+</section>
+
+<!-- HIGH COMMAND STAFF -->
+<section class="box staff">
+  <h2>High Command Staff</h2>
+  <ul>
+    <li><span class="rank">★ ★ ★</span> Chief of Police - Meno</li>
+    <li><span class="rank">★ ★</span> Assistant Chief - Meno</li>
+    <li><span class="rank">★</span> Deputy Chief - Meno</li>
+  </ul>
+</section>
+
+</body>
+</html>

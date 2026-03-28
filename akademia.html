@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>LSPD Akademia</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Hlavné akordeóny */
+    .accordion {
+      background: #071426cc;
+      color: #d0e7ff;
+      cursor: pointer;
+      padding: 18px 22px;
+      width: 100%;
+      border: 1px solid #0a2a40;
+      border-radius: 8px;
+      margin: 12px 0;
+      text-align: left;
+      outline: none;
+      font-size: 1.2rem;
+      transition: background 0.3s;
+    }
+    .accordion:hover { background: #3ab0ff33; }
+    .accordion:after {
+      content: '\f078';
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+      float: right;
+      transition: transform 0.3s;
+    }
+    .accordion.active:after { transform: rotate(180deg); }
+
+    .panel {
+      padding: 10px 20px;
+      max-height: 0;
+      overflow-y: auto;
+      transition: max-height 0.3s ease-out;
+      background: #071426ee;
+      border-left: 1px solid #3ab0ff;
+      border-right: 1px solid #3ab0ff;
+      border-bottom: 1px solid #3ab0ff;
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 10px;
+      color: #cce6ff;
+      font-size: 1rem;
+    }
+    .panel ul { padding-left: 22px; }
+    .panel li { margin: 8px 0; line-height: 1.6rem; }
+
+    /* Sekcie postupov */
+    .procedure-section { margin-bottom: 16px; }
+    .procedure-section h3 { color: #3ab0ff; margin-bottom: 6px; font-size: 1.1rem; }
+
+    /* Header a navigácia */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #071426; color: #d0e7ff; }
+    header nav a { margin: 0 12px; color: #cce6ff; text-decoration: none; font-weight: bold; }
+    header button.login { background: #3ab0ff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; color: #fff; font-weight: bold; }
+
+    /* Hero sekcia */
+    .hero { text-align: center; padding: 40px 20px; background: #0a2a40; color: #d0e7ff; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .hero p { font-size: 1.2rem; }
+
+    /* Box sekcie */
+    .box { background: #071426cc; padding: 20px; margin: 20px auto; border-radius: 8px; border: 1px solid #0a2a40; color: #cce6ff; max-width: 900px; }
+    .box h2 { color: #3ab0ff; margin-bottom: 12px; font-size: 1.5rem; }
+    .box p { font-size: 1rem; line-height: 1.6rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Domov</a>
+    <a href="akademia.html">Akadémia</a>
+    <a href="nabory.html">Nábory</a>
+    <a href="zakonnik.html">Zákonník</a>
+  </nav>
+  <button class="login" onclick="window.location.href='cadet-login.html'">CADET LOGIN</button>
+</header>
+
+<section class="hero">
+  <h1>LSPD AKADÉMIA</h1>
+  <p>Tréning • Disciplína • Profesionálnosť</p>
+</section>
+
+<section class="box">
+  <h2>O akadémii</h2>
+  <p>
+    LSPD akadémia pripravuje budúcich policajtov na službu v uliciach Los Santos. 
+    Každý cadet prejde teóriou, fyzickou prípravou a simuláciami situácií.
+  </p>
+</section>
+
+<section class="box">
+  <h2>Akadémia - Povinnosti</h2>
+
+  <!-- Hlavná sekcia Podklady -->
+  <button class="accordion">Podklady</button>
+  <div class="panel" id="podkladyContainer">
+    <!-- Postupy sa generujú JS -->
+  </div>
+
+  <!-- Druhy stôp -->
+  <button class="accordion">Druhy stôp</button>
+  <div class="panel">
+    <ul>
+      <li>PRACUJE SA NA TOM</li>
+    </ul>
+  </div>
+
+  <!-- Dopravná činnosť -->
+  <button class="accordion">Dopravná činnosť</button>
+  <div class="panel">
+    <ul>
+      <li>PRACUJE SA NA TOM</li>
+    </ul>
+  </div>
+
+</section>
+
+<script>
+  // Hlavné akordeóny
+  const acc = document.querySelectorAll('.accordion');
+  acc.forEach(button => {
+    button.addEventListener('click', () => {
+      button.classList.toggle('active');
+      const panel = button.nextElementSibling;
+      if(panel.style.maxHeight){
+        panel.style.maxHeight = null;
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // LSPD postupy - JS objekt
+  const lspdProcedures = {
+    Kodex: [
+      "Zlepšiť verejnú bezpečnosť a udržiavať verejný poriadok",
+      "Aktívne podporovať a presadzovať zákony",
+      "Rešpektovanie a ochrana občianskych práv",
+      "Znižovanie a potláčanie kriminality",
+      "Rozvoj vzťahov s komunitou"
+    ],
+    Hlásenia: [
+      'Pri príchode do služby zahláste do vysielačky: "staff-1, Henry-1, Linkoln-1, tom-1 10-8"',
+      'Odhlásenie zo služby: "staff-1, Henry-1, ... 10-7"',
+      'Volací znak jednotky podľa počtu osôb v aute',
+      'Kontrola ADAM jednotiek: "Staff-1, Henry-1, (váš volací znak) ADAM Check"'
+    ],
+    "10-13": [
+      "10-13 neboli hlášení o střelbě je vždy nebezpečný call, z pravidla na to reagují jednotky co mají neprůstřelné vesty a zbraně většího kalibru",
+      "Neměl by na to reagovat cadet, pokud není extra zavolán na podporu",
+      'Hlášení: [volací znak] responding/reaguji na 10-13',
+      "Po příjezdu, okamžitě hlásíte stav situace a snažíte se společně zneškodnit suspecta/y",
+      "Dôležité info: Kolik suspectů, kolik ohrožených civilistů, zda se nachází vozidla pro únik suspectů"
+    ],
+    "10-50": [
+      "Při spatření dopravní nehody zastavujete opodál na kod 2",
+      "Při výstupu z vozidla hlásíte dopravní nehodu / car accident na vysílačku",
+      "Kontrolujete vozidlo - zda-li se ve voze někdo nachází",
+      "Pokud jsou osoby zraněné / nezraněné - zjistíte jejich stav, použijete rukavice, ptáte se, zda volat EMS",
+      "Poskytnete první pomoc, zajistíte místo nehody (odklánění dopravy, nafocení místa, zapsání do evidence, postárání se o vozidlo/odtah)",
+      "Pokud je osoba zaklíněná voláte LSFD a spolupracujete s ostatními členy 9-1-1",
+      "Pokud ve voze nikdo není - zajistíte vozidlo, vyhledáte majitele, zajistíte odtah, máte právo na prohledání vozidla"
+    ],
+    "10-70": [
+      "10-70 neboli Pursuit on Foot, často nastává po 10-80 nebo při řešení 10-11",
+      "Postup: Zahlásíte [Volací Znak] mám tu 10-70 na mojí 10-20 [Vaše poloha]. Osoba [popis osoby]. Osoba běží směr [směr].",
+      "Dbajte na bezpečnosť vašu a obyvateľov, hlásenie 10-20 a 10-43",
+      "Ak pachateľa naháňate dlhšie než 5 minút, môžete použiť varovný výstrel",
+      "Postup pri varovnom výstrele: Zbraň → rozhliadnete sa → výstrel → hlásenie: '[Volací znak] mám tu použit donucovací prostředek - varovný výstřel, osoba zastavila/nezastavila'"
+    ],
+    Drogy: [
+      "Marihuana - moč 7-30 dní, vlasy 90 dní, krv 14 dní",
+      "Kokain - moč 3-4 dny, vlasy 90 dní, krv 1-2 dny",
+      "Heroin - moč 3-4 dny, vlasy 90 dní, krv <5 hod",
+      "Extáze - moč až 3 dny, vlasy 90 dní, krv 1-2 dny",
+      "Metamfetamin - moč 3-6 dní, vlasy 90 dní, krv až 3 dny",
+      "Testovanie zaistených látok: Forenzné laboratórium",
+      "ACE-ID na mieste činu - prenosný chemický identifikátor, testovanie trvá cca 20 sekúnd, rozpozná cca 1000 substancií"
+    ],
+    "Služobná zbraň": [
+      "Služební zbraň - ve službě: členové LASD smí nosit zbraň bez CCW Permit s Exempt Carry",
+      "Služební zbraň - mimo službu: pouze s povolením nadřízeného",
+      "Definice služební zbraně: jakákoliv střelná pistole vydaná ze zbrojnice LASD s evidovaným seriovým číslem"
+    ],
+    "Zbraňové licencie": [
+      "CCW Permit: umožňuje nosit skrytě zbraň, nutné splnit požadavky a projít školením",
+      "Firearm Safety Certificate (FSC): nutný pro nákup střelných zbraní, test bezpečnosti",
+      "Assault Weapon Permit: povolení pro útočné zbraně, registrace u CAL DOJ",
+      "Temporary Firearm Permit: dočasné povolenie k drženiu / přepravě zbraně",
+      "Gun Dealer License: licence pro obchodníky se zbraněmi a střelivem",
+      "Firearm Dealer/Range License: licence pro střelnice a obchody se zbraněmi",
+      "Security Firearm Permit: licence pro bezpečnostní pracovníky",
+      "Exempt Carry (Law Enforcement): nošení zbraně pro aktivní policisty, i bez CCW"
+    ],
+    Skratky: [
+      "LSPD - Los Santos Police Department",
+      "LSSD - Los Santos Sheriff Department",
+      "BCSO - Blaine County Sheriff Office",
+      "SAHP - San Andreas Highway Patrol",
+      "LSFD - Los Santos Fire Department",
+      "EMS - Emergency Medical Services",
+      "SWAT - Special Weapons And Tactics",
+      "GIU - Gang Intelligence Unit",
+      "SRT - Special Response Team",
+      "FTO - Field Training Officer",
+      "TO - Training Officer",
+      "Rd = Road, Ave = Avenue, St = Street, Hwy = Highway, Fwy = Freeway, Dr = Drive, Blvd = Boulevard, Ln = Lane, Pl = Place, Pkwy = Parkway",
+      "ETA = Estimated time of arrival"
+    ],
+    Kázeň: [
+      "Disciplína – Oddelenie šerifa okresu Los Santos",
+      "Profesionálna etika: etické správanie počas služby aj mimo nej, úvod do vedenia LSSD, správanie v prítomnosti manažéra, udržiavanie cti služby a dobrého mena",
+      "Metódy podávania správ: zápis na príkaz nadriadeného, vstup pred dvere, hlásenie 'Pane, vaša hodnosť + meno, prišiel som na váš rozkaz'",
+      "Vstup bez výzvy: 'Pane, vaša hodnosť + meno, dovoľte mi hovoriť.' Potom dôvod príchodu",
+      "Adresovanie: Inštruktori FTO/TO - 'pán inštruktor / pani inštruktorka', Vyššie hodnosti - 'Pane/Pani', zdravie vždy prvé",
+      "Formálny vstup: pri predvolání, vstup po povolení, zdravíte najvyššiu hodnosť a hlásite sa, následný odchod - žiadosť o odchod",
+      "Príchod bez predvolania: rovnaký postup, žiadosť o rozhovor",
+      "Príchod vo viacerých ľuďoch: hovorí najvyššia hodnosť vstupujúcich, postup sa neliší, oslovovanie podľa postavenia"
+    ],
+    "Núdzové stavy": [
+      "1st. --> Minor Status: Vystavuje vedenie LEO so suhlasom mayora. Ľahké vesty, zvýšenie opatrnosti, PIT/Tire Spray povolené, zastavenie vozidiel/osôb na vizuálne podozrenie.",
+      "2nd. --> Semi-Major Status: Všetko vyššie, povolenie brokovnice nižšie hodnosti, SMG od DS III, 10-11 Code 5, nezastavovať bez povolenia vyššej hodnosti, prekročenie jurisdikcie povolené.",
+      "3rd. --> Major Status: Všetko vyššie, povolanie Národnej gardy/Armády, checkpointy na hlavných ťahoch, kontrola vozidiel/osôb aj bez podozrenia, prísne nosenie ťažkých viest, výnimočné povolenie pre kadetov nosiť zbraň."
+    ],
+    "Práva officera": [
+      "Traffic stop: zákonná výzva = červeno-modré majáky + siréna, právo požadovať DL, poistenie, ID, zbrane, drogy, probable cause pre prohledanie.",
+      "Právo na prohledanie: povinnosť oznámiť práva miranda, evidence, kontaktovanie státního zástupce.",
+      "STATUS: Podezřelý, Obviněný, Obžalovaný, Odsouzený."
+    ],
+    "Použitie síl": [
+      "Verbální komunikace: deeskalace, spolupráca bez sily",
+      "Fyzická přítomnost: zvýšená prítomnosť, podpora ďalších policajtov",
+      "Neverbální komunikace: použitie put, obmedzenie pohybu",
+      "Nesmrtící síla: ochrana života alebo závažných zranení",
+      "Smrtící síla: posledný prostriedok na ochranu života",
+      "Varovné výstrely: použitie na varovanie a deeskaláciu, bezpečnosť, reportovanie"
+    ],
+    Miranda: [
+      "Máte právo odoprieť výpoveď, čokoľvek čo poviete môže byť použité proti vám.",
+      "Máte právo na advokáta, ak si ho nemôžete dovoliť, pridelí štát.",
+      "Pochopili ste svoje práva? Chcete uplatniť právo?",
+      "Opakovanie práva 2x, pred výsluchom, po zatknutí, pred ďalším výsluchom."
+    ],
+    "Kriminalistické obory": [
+      "Daktyloskopie: určuje identitu podľa otiskov prstov",
+      "Forenzní antropologie: identifikácia kostier, lebiek, chrupu",
+      "Forenzní balistika: identifikácia zbrane podľa stôp projektilu",
+      "Forenzní chemie: identifikácia látok, jedov",
+      "Forenzní medicína: čas a príčina smrti",
+      "Forenzní psychologie: psychológia podozrivých",
+      "Forenzní genetika: DNA analýza",
+      "Forenzní písmoznalectví: identifikácia podľa rukopisu"
+    ],
+    "Zabezpečenie dôkazov a miesto činu": [
+      "Policista ako prvý zabezpečuje miesto činu.",
+      "A) Predbežná prohlídka: vizuálne informácie, nepohybovať stopy",
+      "B) Opatření k zabránění škodlivých následků",
+      "C) Pronásledování pachatele: len ak je možné bezpečne dopadnúť",
+      "D) Provedení uzávěry místa činu: zabránění vstupu nepovolaným osobám",
+      "E) Ochrana a předběžné zajištění stop a věcí",
+      "G) Splnění povinnosti hlásné služby"
+    ],
+    "Predloha oznámení": [
+      "Predvolanie: vyzývame osobu jménem xx.xx narodenia, dostaviť sa na LSSD HQ",
+      "Uzavření oblasti: oznámenie uzavretia 3 blokov, verejnosť obmedziť prevádzku",
+      "Výzva osoby aby sa vzdala: osoba vyjde s rukami nad hlavou, bez odporu, eskalácia podľa situácie"
+    ],
+    "Zadržanie a zatknutie": [
+      "Zadržení: krátkodobé obmedzenie slobody, dôvod = reasonable suspicion, trvanie pár minút až desiatky minút",
+      "Zatýkání: formálne zadržanie, dôvod = probable cause, osoba vzatá do vazby, práva na obhajcu a nevypovedanie",
+      "Dodatočné info: vždy oznámenie práv pri zadržaní alebo zatknutí"
+    ]
+  };
+
+  // Funkcia na generovanie postupov
+  function renderProcedures(containerId, procedures) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+
+    Object.entries(procedures).forEach(([title, steps]) => {
+      const section = document.createElement('div');
+      section.classList.add('procedure-section');
+
+      const h3 = document.createElement('h3');
+      h3.textContent = title;
+      section.appendChild(h3);
+
+      const ul = document.createElement('ul');
+      steps.forEach(step => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        ul.appendChild(li);
+      });
+      section.appendChild(ul);
+      container.appendChild(section);
+    });
+  }
+
+  // Zavoláme funkciu na vykreslenie postupov
+  renderProcedures('podkladyContainer', lspdProcedures);
+</script>
+
+</body>
+</html>

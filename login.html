@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>LSPD Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .box {
+      background: #2c2c2c;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      width: 300px;
+      text-align: center;
+    }
+
+    .box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #0072ff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #005ec2;
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>LSPD ADMIN LOGIN</h1>
+</section>
+
+<div class="box center">
+  <h2>Prihlásenie</h2>
+
+  <input type="text" id="username" placeholder="Meno">
+  <input type="password" id="password" placeholder="Heslo">
+
+  <button class="btn" onclick="login()">PRIHLÁSIŤ SA</button>
+</div>
+
+<script>
+function login() {
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+
+  // jednoduché prihlasenie (zmeň podľa potreby)
+  if (user === "admin" && pass === "1234") {
+    localStorage.setItem("loggedIn", "true");
+    alert("Prihlásenie úspešné!");
+    window.location.href = "admin.html";
+  } else {
+    alert("Zlé údaje! Skontrolujte meno a heslo.");
+  }
+}
+</script>
+
+</body>
+</html>

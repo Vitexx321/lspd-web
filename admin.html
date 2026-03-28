@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">LSPD ADMIN</div>
+  <button class="login" onclick="logout()">LOGOUT</button>
+</header>
+
+<section class="hero">
+  <h1>PRIHLÁŠKY</h1>
+</section>
+
+<div class="box">
+  <h2>Zoznam žiadostí</h2>
+  <div id="applications"></div>
+</div>
+
+<script>
+// kontrola loginu
+if (localStorage.getItem("loggedIn") !== "true") {
+  window.location.href = "login.html";
+}
+
+// logout
+function logout() {
+  localStorage.removeItem("loggedIn");
+  window.location.href = "login.html";
+}
+
+// načítanie prihlášok
+function loadApps() {
+  const container = document.getElementById("applications");
+  const apps = JSON.parse(localStorage.getItem("applications")) || [];
+
+  container.innerHTML = "";
+
+  apps.forEach((app, index) => {
+    const div = document.createElement("div");
+    div.classList.add("box");
+
+    div.innerHTML = `
+      <h3>IC (In Character)</h3>
+      <p><b>Meno a priezvisko:</b> ${app.ic_name}</p>
+      <p><b>Dátum narodenia:</b> ${app.ic_birth}</p>
+      <p><b>Email:</b> ${app.ic_email}</p>
+      <p><b>Telefón:</b> ${app.ic_phone}</p>
+      <p><b>Vzdelanie:</b> ${app.ic_education}</p>
+      <p><b>Licencie:</b> ${app.ic_licenses}</p>
+      <p><b>Niečo o sebe:</b> ${app.ic_about}</p>
+      <p><b>Prečo sa pripojiť:</b> ${app.ic_reason}</p>
+      <p><b>Psychická odolnosť:</b> ${app.ic_resilience}</p>
+      <p><b>Zdravotné problémy:</b> ${app.ic_health}</p>
+      <p><b>Čo by chcel dokázať:</b> ${app.ic_goals}</p>
+      <p><b>Divízia:</b> ${app.ic_division}</p>
+
+      <h3>OOC (Out of Character)</h3>
+      <p><b>Discord:</b> ${app.ooc_discord}</p>
+      <p><b>Vek:</b> ${app.ooc_age}</p>
+      <p><b>Druhý char v nelegálke:</b> ${app.ooc_illegal}</p>
+      <p><b>Odohrané hodiny RP:</b> ${app.ooc_hours}</p>
+
+      <p><small>Prihláška odoslaná: ${new Date(app.timestamp).toLocaleString()}</small></p>
+
+      <button class="btn" onclick="approve(${index})">SCHVÁLIŤ</button>
+      <button class="btn" onclick="reject(${index})">ZAMIETNUŤ</button>
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+// schválenie
+function approve(i) {
+  alert("Schválené ✅");
+  removeApp(i);
+}
+
+// zamietnutie
+function reject(i) {
+  alert("Zamietnuté ❌");
+  removeApp(i);
+}
+
+// vymazanie
+function removeApp(i) {
+  let apps = JSON.parse(localStorage.getItem("applications")) || [];
+  apps.splice(i, 1);
+  localStorage.setItem("applications", JSON.stringify(apps));
+  loadApps();
+}
+
+loadApps();
+</script>
+
+</body>
+</html>
